@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lead Gen Assistant — Lark Theme</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Spline+Sans+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ===========================================
+   THEME — Lark / 飞书 brand
+   Primary blue #3370FF · cyan accent · clean light enterprise
+   =========================================== */
+:root{
+    --blue:#3370FF;          /* Lark primary  */
+    --blue-dark:#245BDB;
+    --blue-soft:#EBF1FF;     /* tint bg       */
+    --cyan:#1FC7D4;          /* accent        */
+    --green:#34C724;
+    --orange:#FF8800;
+    --red:#F54A45;
+    --purple:#7F3BF5;
+
+    --ink:#1F2329;           /* Lark text     */
+    --sub:#646A73;           /* secondary     */
+    --bg:#FFFFFF;
+    --bg-soft:#F5F6F7;
+    --line:#E5E6EB;
+
+    --font-display:'Manrope',sans-serif;
+    --font-mono:'Spline Sans Mono',monospace;
+
+    --title-size:clamp(2.4rem,8vw,6.6rem);
+    --h2-size:clamp(1.6rem,5vw,3.3rem);
+    --h3-size:clamp(1.1rem,2.6vw,1.7rem);
+    --body-size:clamp(.85rem,1.5vw,1.15rem);
+    --small-size:clamp(.65rem,1vw,.85rem);
+
+    --slide-padding:clamp(1.5rem,5vw,5.5rem);
+    --content-gap:clamp(.75rem,2vw,1.75rem);
+    --ease:cubic-bezier(.16,1,.3,1);
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+
+/* ---- viewport-base.css (mandatory, full) ---- */
+html,body{height:100%;overflow-x:hidden}
+html{scroll-snap-type:y mandatory;scroll-behavior:smooth}
+.slide{width:100vw;height:100vh;height:100dvh;overflow:hidden;scroll-snap-align:start;display:flex;flex-direction:column;position:relative}
+.slide-content{flex:1;display:flex;flex-direction:column;justify-content:center;max-height:100%;overflow:hidden;padding:var(--slide-padding)}
+.card,.container,.content-box{max-width:min(90vw,1000px);max-height:min(80vh,700px)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:clamp(.5rem,1.5vw,1rem)}
+img,.image-container{max-width:100%;max-height:min(50vh,400px);object-fit:contain}
+@media (max-height:700px){:root{--slide-padding:clamp(.75rem,3vw,2rem);--content-gap:clamp(.4rem,1.5vw,1rem);--title-size:clamp(1.8rem,6vw,3.5rem);--h2-size:clamp(1.3rem,4vw,2.2rem)}}
+@media (max-height:600px){:root{--slide-padding:clamp(.5rem,2.5vw,1.5rem);--content-gap:clamp(.3rem,1vw,.75rem);--title-size:clamp(1.5rem,5vw,2.6rem);--body-size:clamp(.7rem,1.2vw,.95rem)}.nav-dots,.keyboard-hint,.decorative{display:none}}
+@media (max-height:500px){:root{--slide-padding:clamp(.4rem,2vw,1rem);--title-size:clamp(1.3rem,4vw,2rem);--h2-size:clamp(1.1rem,3vw,1.6rem);--body-size:clamp(.65rem,1vw,.85rem)}}
+@media (max-width:600px){:root{--title-size:clamp(2rem,11vw,3rem)}.grid{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.2s!important}html{scroll-behavior:auto}}
+/* ---- end viewport-base.css ---- */
+
+body{background:var(--bg);color:var(--ink);font-family:var(--font-display);font-weight:400;-webkit-font-smoothing:antialiased}
+
+/* ===========================================
+   BACKGROUNDS
+   =========================================== */
+/* Hero / close — Lark blue gradient with cyan kiss */
+.bg-brand{background:linear-gradient(135deg,#245BDB 0%,#3370FF 42%,#4E9BFF 78%,#33D6C8 112%);color:#fff}
+.bg-brand .glow{position:absolute;border-radius:50%;filter:blur(70px);z-index:0}
+.bg-brand .g1{width:46vw;height:46vw;background:rgba(255,255,255,.28);top:-14vw;right:-10vw}
+.bg-brand .g2{width:30vw;height:30vw;background:rgba(51,214,200,.5);bottom:-12vw;left:-6vw}
+/* subtle dot grid overlay for enterprise texture */
+.bg-brand::after{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.18) 1px,transparent 1px);background-size:26px 26px;opacity:.4;z-index:1}
+
+/* Content — clean white with a soft blue corner wash */
+.bg-light{background:radial-gradient(ellipse at 92% 4%,var(--blue-soft) 0%,transparent 46%),var(--bg)}
+.bg-soft{background:radial-gradient(ellipse at 8% 96%,#EAFBFC 0%,transparent 42%),var(--bg-soft)}
+
+/* ===========================================
+   REVEAL ANIMATIONS
+   =========================================== */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.slide.visible .reveal{opacity:1;transform:translateY(0)}
+.slide.visible .reveal:nth-child(1){transition-delay:.08s}
+.slide.visible .reveal:nth-child(2){transition-delay:.18s}
+.slide.visible .reveal:nth-child(3){transition-delay:.28s}
+.slide.visible .reveal:nth-child(4){transition-delay:.38s}
+.slide.visible .reveal:nth-child(5){transition-delay:.48s}
+.r2{transition-delay:.2s!important}.r3{transition-delay:.3s!important}.r4{transition-delay:.4s!important}.r5{transition-delay:.5s!important}.r6{transition-delay:.6s!important}
+
+/* ===========================================
+   SHARED COMPONENTS
+   =========================================== */
+.content{position:relative;z-index:2;width:100%;max-width:min(92vw,1120px);margin:0 auto}
+
+/* Badge — translucent on hero, blue-outline on light */
+.badge{display:inline-flex;align-items:center;gap:.55em;font-family:var(--font-mono);font-size:var(--small-size);letter-spacing:.1em;text-transform:uppercase;border-radius:100px;padding:.5em 1.1em}
+.bg-brand .badge{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.4);color:#fff;backdrop-filter:blur(6px)}
+.badge-blue{background:var(--blue-soft);border:1px solid rgba(51,112,255,.3);color:var(--blue)}
+.badge .pulse{width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 10px var(--cyan);animation:pulse 1.6s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
+
+.eyebrow{font-family:var(--font-mono);font-size:var(--small-size);letter-spacing:.2em;text-transform:uppercase;color:var(--blue)}
+.bg-brand .eyebrow{color:rgba(255,255,255,.85)}
+
+h1{font-weight:800;font-size:var(--title-size);line-height:.92;letter-spacing:-.03em}
+h2{font-weight:800;font-size:var(--h2-size);line-height:1.02;letter-spacing:-.02em}
+.lead{font-size:clamp(1rem,2.2vw,1.5rem);font-weight:500;line-height:1.38;color:var(--sub)}
+.bg-brand .lead{color:rgba(255,255,255,.92)}
+.muted{color:var(--sub)}
+.blue{color:var(--blue)}.cyan{color:var(--cyan)}.red{color:var(--red)}
+.bg-brand .blue{color:#CFE0FF}
+
+/* Problem list */
+.defects{list-style:none;display:flex;flex-direction:column;gap:clamp(.5rem,1.4vh,1rem);width:100%;max-width:780px}
+.defects li{display:flex;align-items:center;gap:clamp(.7rem,1.6vw,1.2rem);font-size:var(--body-size);color:var(--ink);padding-bottom:clamp(.5rem,1.3vh,.9rem);border-bottom:1px solid var(--line)}
+.defects .x{font-family:var(--font-mono);color:var(--red);font-weight:700;flex-shrink:0}
+.defects .field{font-family:var(--font-mono);color:var(--blue);background:var(--blue-soft);padding:.15em .55em;border-radius:6px;font-size:.9em}
+
+/* Impact stat cards */
+.stat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(.6rem,1.6vw,1.2rem);width:100%}
+.stat{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:clamp(1rem,2.4vw,1.7rem);position:relative;overflow:hidden;box-shadow:0 6px 20px rgba(31,35,41,.04)}
+.stat::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--accent,var(--blue))}
+.stat .n{font-family:var(--font-mono);font-size:var(--small-size);letter-spacing:.1em;color:var(--sub)}
+.stat h3{font-weight:700;font-size:clamp(1.05rem,2.5vw,1.55rem);line-height:1.1;margin:.35em 0 .3em;color:var(--ink)}
+.stat p{font-size:var(--small-size);color:var(--sub);line-height:1.4}
+
+/* Solution pipeline */
+.pipe{display:flex;align-items:stretch;flex-wrap:wrap;gap:clamp(.4rem,1vw,.7rem);width:100%;justify-content:center}
+.node{flex:1 1 120px;min-width:110px;max-width:190px;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:clamp(.7rem,1.6vw,1.1rem) clamp(.5rem,1.2vw,.9rem);text-align:center;display:flex;flex-direction:column;gap:.35em;box-shadow:0 6px 20px rgba(31,35,41,.05)}
+.node.win{background:linear-gradient(135deg,var(--blue),#4E9BFF);border-color:var(--blue);color:#fff}
+.node .ic{font-size:clamp(1.3rem,3vw,2rem);line-height:1}
+.node .t{font-weight:700;font-size:clamp(.85rem,1.6vw,1.05rem);color:var(--ink)}
+.node.win .t{color:#fff}
+.node .d{font-family:var(--font-mono);font-size:clamp(.6rem,1vw,.72rem);color:var(--sub);line-height:1.35}
+.node.win .d{color:rgba(255,255,255,.85)}
+.arrow{display:flex;align-items:center;color:var(--blue);font-size:clamp(1rem,2vw,1.4rem);font-weight:700}
+@media (max-width:760px){.arrow{display:none}.node{flex:1 1 45%}}
+
+/* How-it-works steps */
+.steps{display:flex;flex-direction:column;gap:clamp(.55rem,1.5vh,1.1rem);width:100%;max-width:860px}
+.step{display:flex;gap:clamp(.8rem,2vw,1.4rem);align-items:flex-start}
+.step .num{font-family:var(--font-mono);font-weight:700;font-size:clamp(1rem,2.2vw,1.4rem);color:#fff;background:var(--blue);width:clamp(1.9rem,4.5vw,2.6rem);height:clamp(1.9rem,4.5vw,2.6rem);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.step .body h3{font-weight:700;font-size:var(--h3-size);line-height:1.1;color:var(--ink)}
+.step .body p{font-size:var(--small-size);color:var(--sub);line-height:1.4;margin-top:.15em}
+
+.kicker-row{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;margin-bottom:var(--content-gap)}
+
+.cta{display:inline-flex;align-items:center;gap:.5em;font-family:var(--font-mono);font-weight:600;letter-spacing:.03em;font-size:var(--body-size);background:#fff;color:var(--blue);border-radius:100px;padding:.7em 1.6em;box-shadow:0 8px 24px rgba(0,0,0,.15)}
+
+.foot{font-family:var(--font-mono);font-size:var(--small-size);color:var(--sub);letter-spacing:.05em}
+.bg-brand .foot{color:rgba(255,255,255,.8)}
+
+/* Progress bar + nav dots */
+.progress-bar{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--blue),var(--cyan));z-index:9999;transition:width .25s ease}
+.nav-dots{position:fixed;right:clamp(.8rem,2vw,1.6rem);top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:.7rem;z-index:9000}
+.nav-dots button{width:9px;height:9px;border-radius:50%;border:none;background:rgba(31,35,41,.2);cursor:pointer;padding:0;transition:all .3s ease}
+.nav-dots button.active{background:var(--blue);transform:scale(1.5)}
+.bg-brand ~ .nav-dots button{}
+.keyboard-hint{position:fixed;bottom:clamp(.6rem,2vh,1.2rem);left:50%;transform:translateX(-50%);font-family:var(--font-mono);font-size:.7rem;letter-spacing:.1em;color:rgba(31,35,41,.4);z-index:9000}
+
+/* Inline editing */
+.edit-hotzone{position:fixed;top:0;left:0;width:80px;height:80px;z-index:10000;cursor:pointer}
+.edit-toggle{position:fixed;top:14px;left:14px;width:42px;height:42px;border-radius:50%;border:none;background:var(--blue);color:#fff;font-size:18px;cursor:pointer;box-shadow:0 4px 16px rgba(51,112,255,.4);opacity:0;pointer-events:none;transition:opacity .3s ease;z-index:10001}
+.edit-toggle.show,.edit-toggle.active{opacity:1;pointer-events:auto}
+.edit-toggle.active{background:var(--cyan)}
+.edit-banner{position:fixed;top:14px;left:64px;background:var(--blue);color:#fff;font-family:var(--font-mono);font-size:.72rem;letter-spacing:.05em;padding:.5em 1em;border-radius:100px;opacity:0;pointer-events:none;transition:opacity .3s ease;z-index:10001}
+.edit-banner.active{opacity:1}
+body.edit-active [contenteditable]{outline:1.5px dashed rgba(51,112,255,.6);outline-offset:4px;border-radius:4px}
+body.edit-active [contenteditable]:focus{outline:1.5px solid var(--blue)}
+</style>
+</head>
+<body>
+<div class="progress-bar"></div>
+<nav class="nav-dots" aria-label="Slide navigation"></nav>
+
+<div class="edit-hotzone"></div>
+<button class="edit-toggle" id="editToggle" title="Edit mode (E)">✏️</button>
+<div class="edit-banner" id="editBanner">Edit mode · click text · Ctrl+S to save</div>
+
+<!-- SLIDE 1 — TITLE -->
+<section class="slide bg-brand">
+    <div class="glow g1"></div><div class="glow g2"></div>
+    <div class="slide-content">
+        <div class="content">
+            <div class="reveal" style="margin-bottom:var(--content-gap)">
+                <span class="badge"><span class="pulse"></span><span contenteditable="false">AI Hackathon · Marketing Tooling</span></span>
+            </div>
+            <h1 class="reveal" contenteditable="false">Lead Gen<br>Assistant</h1>
+            <p class="lead reveal r3" contenteditable="false" style="max-width:30ch;margin-top:var(--content-gap)">From a blank Base to sent outreach — AI finds, enriches, and emails every lead, right inside Lark Base.</p>
+            <p class="foot reveal r4" contenteditable="false" style="margin-top:var(--content-gap)">Team Lead Gen Assistant · 2026</p>
+        </div>
+    </div>
+</section>
+
+<!-- SLIDE 2 — THE HUMAN COST -->
+<section class="slide bg-light">
+    <div class="slide-content">
+        <div class="content">
+            <p class="eyebrow reveal" contenteditable="false">The part nobody pitches</p>
+            <h2 class="reveal r2" contenteditable="false" style="margin:var(--content-gap) 0;max-width:18ch">Marketing isn't marketing.</h2>
+            <p class="lead reveal r3" contenteditable="false" style="max-width:32ch">The team is hunting for emails, googling companies, and writing cold outreach one lead at a time — the same hours vanish before a single email is sent.</p>
+            <p class="foot reveal r4" contenteditable="false" style="margin-top:var(--content-gap)">// campaigns wait while the list is built by hand.</p>
+        </div>
+    </div>
+</section>
+
+<!-- SLIDE 3 — THE IMPACT -->
+<section class="slide bg-light">
+    <div class="slide-content">
+        <div class="content">
+            <h2 class="reveal" contenteditable="false" style="margin-bottom:var(--content-gap)">What manual prospecting costs</h2>
+            <div class="stat-grid">
+                <div class="stat reveal r2" style="--accent:var(--blue)">
+                    <span class="n">01 · TIME</span>
+                    <h3 contenteditable="false">Hours lost per list</h3>
+                    <p contenteditable="false">Building &amp; researching a target list eats whole afternoons, every campaign.</p>
+                </div>
+                <div class="stat reveal r3" style="--accent:var(--cyan)">
+                    <span class="n">02 · SPEED</span>
+                    <h3 contenteditable="false">Slow outreach</h3>
+                    <p contenteditable="false">Leads cool off while the team is still formatting rows and drafting emails.</p>
+                </div>
+                <div class="stat reveal r4" style="--accent:var(--orange)">
+                    <span class="n">03 · QUALITY</span>
+                    <h3 contenteditable="false">Generic emails</h3>
+                    <p contenteditable="false">No time to personalize → templated blasts that get ignored and hurt the brand.</p>
+                </div>
+                <div class="stat reveal r5" style="--accent:var(--purple)">
+                    <span class="n">04 · PEOPLE</span>
+                    <h3 contenteditable="false">Marketing on manual ops</h3>
+                    <p contenteditable="false">Marketers burn campaign time on list-building and copy-paste instead of strategy.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- SLIDE 5 — THE SOLUTION -->
+<section class="slide bg-soft">
+    <div class="slide-content">
+        <div class="content">
+            <p class="eyebrow reveal" contenteditable="false">The solution</p>
+            <h2 class="reveal r2" contenteditable="false" style="margin:var(--content-gap) 0;max-width:22ch">One assistant: from a blank Base to <span class="blue">sent outreach.</span></h2>
+            <div class="pipe reveal r3">
+                <div class="node"><span class="ic">🗂️</span><span class="t" contenteditable="false">Build Base</span><span class="d" contenteditable="false">Target company list</span></div>
+                <div class="arrow">→</div>
+                <div class="node"><span class="ic">🔎</span><span class="t" contenteditable="false">Find contacts</span><span class="d" contenteditable="false">Lusha · LinkedIn</span></div>
+                <div class="arrow">→</div>
+                <div class="node"><span class="ic">✨</span><span class="t" contenteditable="false">Enrich</span><span class="d" contenteditable="false">Size · profile · industry</span></div>
+                <div class="arrow">→</div>
+                <div class="node win"><span class="ic">✉️</span><span class="t" contenteditable="false">AI outreach</span><span class="d" contenteditable="false">Tailored email each</span></div>
+            </div>
+            <p class="foot reveal r5" contenteditable="false" style="margin-top:var(--content-gap);text-align:center">// Lark Base + Claude — all in one place, no copy-paste</p>
+        </div>
+    </div>
+</section>
+
+<!-- SLIDE 6 — THE LIVE DEMO -->
+<section class="slide bg-light">
+    <div class="slide-content">
+        <div class="content">
+            <div class="kicker-row"><span class="badge badge-blue reveal" contenteditable="false">▶ LIVE DEMO · 4 steps</span></div>
+            <h2 class="reveal r2" contenteditable="false" style="margin-bottom:var(--content-gap)">Blank Base → sent emails, live</h2>
+            <div class="steps">
+                <div class="step reveal r2"><span class="num">1</span><div class="body"><h3 contenteditable="false">Build the Base</h3><p contenteditable="false">AI searches online and drops a list of target companies into Lark Base.</p></div></div>
+                <div class="step reveal r3"><span class="num">2</span><div class="body"><h3 contenteditable="false">Find the contacts</h3><p contenteditable="false">AI pulls email &amp; phone from Lusha / LinkedIn for each company.</p></div></div>
+                <div class="step reveal r4"><span class="num">3</span><div class="body"><h3 contenteditable="false">Enrich the profile</h3><p contenteditable="false">Adds company size, industry, and a one-line business description.</p></div></div>
+                <div class="step reveal r5"><span class="num">4</span><div class="body"><h3 contenteditable="false">Blast tailored outreach</h3><p contenteditable="false">Lark Base + AI sends a cold email personalized to each company.</p></div></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- SLIDE 7 — CLOSE -->
+<section class="slide bg-brand">
+    <div class="glow g1"></div><div class="glow g2"></div>
+    <div class="slide-content">
+        <div class="content" style="text-align:center">
+            <p class="eyebrow reveal" contenteditable="false">Lead Gen Assistant</p>
+            <h2 class="reveal r2" contenteditable="false" style="margin:var(--content-gap) auto;max-width:18ch;font-size:var(--title-size);font-weight:800">Give marketing their time back.</h2>
+            <p class="lead reveal r3" contenteditable="false" style="max-width:32ch;margin:0 auto var(--content-gap)">Lists built, contacts found, outreach sent — so the team can get back to strategy and creative.</p>
+            <div class="reveal r4"><span class="cta" contenteditable="false">Let them market →</span></div>
+        </div>
+    </div>
+</section>
+
+<div class="keyboard-hint decorative">← → or scroll · press E to edit</div>
+
+<script>
+/* SLIDE CONTROLLER — keyboard · wheel · touch · progress · dots · reveal */
+class SlidePresentation{
+    constructor(){
+        this.slides=[...document.querySelectorAll('.slide')];
+        this.current=0;
+        this.progress=document.querySelector('.progress-bar');
+        this.navContainer=document.querySelector('.nav-dots');
+        this.buildNavDots();this.observe();this.keys();this.wheel();this.touch();
+        window.addEventListener('scroll',()=>this.onScroll(),{passive:true});this.onScroll();
+    }
+    buildNavDots(){
+        this.navContainer.innerHTML='';
+        this.slides.forEach((_,i)=>{const b=document.createElement('button');b.setAttribute('aria-label','Go to slide '+(i+1));b.addEventListener('click',()=>this.go(i));this.navContainer.appendChild(b)});
+        this.dots=[...this.navContainer.children];
+    }
+    observe(){
+        const io=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');this.current=this.slides.indexOf(e.target);this.syncDots()}})},{threshold:.5});
+        this.slides.forEach(s=>io.observe(s));
+    }
+    syncDots(){this.dots.forEach((d,i)=>d.classList.toggle('active',i===this.current))}
+    onScroll(){const max=document.documentElement.scrollHeight-window.innerHeight;this.progress.style.width=(max>0?(window.scrollY/max)*100:0)+'%'}
+    go(i){i=Math.max(0,Math.min(this.slides.length-1,i));this.slides[i].scrollIntoView({behavior:'smooth'})}
+    keys(){document.addEventListener('keydown',(e)=>{
+        if(e.target.getAttribute('contenteditable')==='true')return;
+        if(['ArrowDown','ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();this.go(this.current+1)}
+        if(['ArrowUp','ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();this.go(this.current-1)}
+        if(e.key==='Home'){e.preventDefault();this.go(0)}
+        if(e.key==='End'){e.preventDefault();this.go(this.slides.length-1)}
+    })}
+    wheel(){let lock=false;window.addEventListener('wheel',(e)=>{if(lock||Math.abs(e.deltaY)<25)return;lock=true;this.go(this.current+(e.deltaY>0?1:-1));setTimeout(()=>lock=false,700)},{passive:true})}
+    touch(){let y0=null;window.addEventListener('touchstart',e=>y0=e.touches[0].clientY,{passive:true});window.addEventListener('touchend',e=>{if(y0===null)return;const dy=y0-e.changedTouches[0].clientY;if(Math.abs(dy)>50)this.go(this.current+(dy>0?1:-1));y0=null},{passive:true})}
+}
+
+/* INLINE EDITOR */
+class Editor{
+    constructor(){
+        this.isActive=false;this.KEY='leadgen-lark-edits';
+        this.editables=[...document.querySelectorAll('[contenteditable]')];
+        this.toggle=document.getElementById('editToggle');this.banner=document.getElementById('editBanner');
+        this.restore();
+        this.editables.forEach((el,i)=>{el.dataset.eid='e'+i;el.addEventListener('input',()=>this.save())});
+    }
+    toggleEditMode(){
+        this.isActive=!this.isActive;
+        document.body.classList.toggle('edit-active',this.isActive);
+        this.toggle.classList.toggle('active',this.isActive);
+        this.banner.classList.toggle('active',this.isActive);
+        this.editables.forEach(el=>el.setAttribute('contenteditable',this.isActive?'true':'false'));
+    }
+    save(){const d={};this.editables.forEach(el=>d[el.dataset.eid]=el.innerHTML);localStorage.setItem(this.KEY,JSON.stringify(d))}
+    restore(){const raw=localStorage.getItem(this.KEY);if(!raw)return;try{const d=JSON.parse(raw);document.querySelectorAll('[contenteditable]').forEach((el,i)=>{const id='e'+i;if(d[id]!==undefined)el.innerHTML=d[id]})}catch(_){}}
+    exportFile(){
+        const eds=[...document.querySelectorAll('[contenteditable]')];
+        eds.forEach(el=>el.removeAttribute('contenteditable'));
+        document.body.classList.remove('edit-active');
+        this.toggle.classList.remove('active','show');this.banner.classList.remove('active','show');
+        const html='<!DOCTYPE html>\n'+document.documentElement.outerHTML;
+        document.body.classList.add('edit-active');
+        eds.forEach(el=>el.setAttribute('contenteditable','true'));
+        this.toggle.classList.add('active');this.banner.classList.add('active');
+        const blob=new Blob([html],{type:'text/html'});const a=document.createElement('a');
+        a.href=URL.createObjectURL(blob);a.download='lead-gen-assistant-lark.html';a.click();URL.revokeObjectURL(a.href);
+    }
+}
+
+new SlidePresentation();
+const editor=new Editor();
+document.getElementById('editToggle').addEventListener('click',()=>editor.toggleEditMode());
+const hotzone=document.querySelector('.edit-hotzone');
+const editToggle=document.getElementById('editToggle');
+let hideTimeout=null;
+hotzone.addEventListener('mouseenter',()=>{clearTimeout(hideTimeout);editToggle.classList.add('show')});
+hotzone.addEventListener('mouseleave',()=>{hideTimeout=setTimeout(()=>{if(!editor.isActive)editToggle.classList.remove('show')},400)});
+editToggle.addEventListener('mouseenter',()=>clearTimeout(hideTimeout));
+editToggle.addEventListener('mouseleave',()=>{hideTimeout=setTimeout(()=>{if(!editor.isActive)editToggle.classList.remove('show')},400)});
+hotzone.addEventListener('click',()=>editor.toggleEditMode());
+document.addEventListener('keydown',(e)=>{
+    if((e.key==='e'||e.key==='E')&&e.target.getAttribute('contenteditable')!=='true'){editor.toggleEditMode()}
+    if((e.ctrlKey||e.metaKey)&&e.key==='s'){e.preventDefault();editor.exportFile()}
+});
+</script>
+</body>
+</html>

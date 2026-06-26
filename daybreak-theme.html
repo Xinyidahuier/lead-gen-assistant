@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lead Gen Assistant — Pitch</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,700;12..96,800&family=Spline+Sans+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ===========================================
+   THEME — Daybreak Signal
+   Change these variables to re-skin the whole deck
+   =========================================== */
+:root{
+    --ink:#19121f;        /* deep plum base   */
+    --cream:#fbeede;      /* warm off-white   */
+    --muted:rgba(251,238,222,.72);
+    --peach:#ff9e6d;
+    --coral:#ff7e5f;
+    --rose:#ff6f91;
+    --amber:#ffd166;
+    --plum:#3a1f47;
+
+    --font-display:'Bricolage Grotesque',sans-serif;
+    --font-mono:'Spline Sans Mono',monospace;
+
+    /* Typography — clamp() keeps everything in-viewport */
+    --title-size:clamp(2.4rem,8vw,7rem);
+    --h2-size:clamp(1.6rem,5vw,3.4rem);
+    --h3-size:clamp(1.1rem,2.6vw,1.8rem);
+    --body-size:clamp(.85rem,1.5vw,1.15rem);
+    --small-size:clamp(.65rem,1vw,.85rem);
+
+    --slide-padding:clamp(1.5rem,5vw,5.5rem);
+    --content-gap:clamp(.75rem,2vw,1.75rem);
+
+    --ease:cubic-bezier(.16,1,.3,1);
+}
+
+/* ===========================================
+   BASE
+   =========================================== */
+*{margin:0;padding:0;box-sizing:border-box}
+
+/* ---- viewport-base.css (mandatory, full) ---- */
+html,body{height:100%;overflow-x:hidden}
+html{scroll-snap-type:y mandatory;scroll-behavior:smooth}
+.slide{width:100vw;height:100vh;height:100dvh;overflow:hidden;scroll-snap-align:start;display:flex;flex-direction:column;position:relative}
+.slide-content{flex:1;display:flex;flex-direction:column;justify-content:center;max-height:100%;overflow:hidden;padding:var(--slide-padding)}
+.card,.container,.content-box{max-width:min(90vw,1000px);max-height:min(80vh,700px)}
+.feature-list,.bullet-list{gap:clamp(.4rem,1vh,1rem)}
+.feature-list li,.bullet-list li{font-size:var(--body-size);line-height:1.4}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:clamp(.5rem,1.5vw,1rem)}
+img,.image-container{max-width:100%;max-height:min(50vh,400px);object-fit:contain}
+@media (max-height:700px){:root{--slide-padding:clamp(.75rem,3vw,2rem);--content-gap:clamp(.4rem,1.5vw,1rem);--title-size:clamp(1.8rem,6vw,3.5rem);--h2-size:clamp(1.3rem,4vw,2.2rem)}}
+@media (max-height:600px){:root{--slide-padding:clamp(.5rem,2.5vw,1.5rem);--content-gap:clamp(.3rem,1vw,.75rem);--title-size:clamp(1.5rem,5vw,2.6rem);--body-size:clamp(.7rem,1.2vw,.95rem)}.nav-dots,.keyboard-hint,.decorative{display:none}}
+@media (max-height:500px){:root{--slide-padding:clamp(.4rem,2vw,1rem);--title-size:clamp(1.3rem,4vw,2rem);--h2-size:clamp(1.1rem,3vw,1.6rem);--body-size:clamp(.65rem,1vw,.85rem)}}
+@media (max-width:600px){:root{--title-size:clamp(2rem,11vw,3rem)}.grid{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.2s!important}html{scroll-behavior:auto}}
+/* ---- end viewport-base.css ---- */
+
+body{background:var(--ink);color:var(--cream);font-family:var(--font-display);font-weight:400;-webkit-font-smoothing:antialiased}
+
+/* ===========================================
+   BACKGROUNDS — two atmospheres for rhythm
+   =========================================== */
+/* Hero / closing — full sunrise gradient with rising sun */
+.bg-sunrise{background:linear-gradient(160deg,#2a1530 0%,#5e2750 30%,#b8456a 60%,#ff7e5f 86%,#ffb27a 100%)}
+.bg-sunrise .sun{position:absolute;bottom:-24vh;left:50%;transform:translateX(-50%);width:78vw;height:78vw;border-radius:50%;background:radial-gradient(circle,rgba(255,209,102,.8) 0%,rgba(255,143,109,.38) 38%,transparent 66%);filter:blur(12px);z-index:0}
+.slide.visible .bg-sunrise-anim{animation:sunrise 1.6s var(--ease) forwards}
+@keyframes sunrise{from{transform:translateX(-50%) translateY(20vh);opacity:0}to{transform:translateX(-50%) translateY(0);opacity:1}}
+/* Content — dark plum night with a single warm horizon orb */
+.bg-night{background:radial-gradient(ellipse at 78% 8%,rgba(255,126,95,.30) 0%,transparent 52%),radial-gradient(ellipse at 10% 100%,rgba(255,111,145,.20) 0%,transparent 50%),linear-gradient(160deg,#19121f 0%,#241531 100%)}
+
+/* Faint horizon line shared accent */
+.horizon{position:absolute;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent);z-index:1}
+
+/* ===========================================
+   REVEAL ANIMATIONS (triggered by .visible)
+   =========================================== */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.slide.visible .reveal{opacity:1;transform:translateY(0)}
+.slide.visible .reveal:nth-child(1){transition-delay:.08s}
+.slide.visible .reveal:nth-child(2){transition-delay:.18s}
+.slide.visible .reveal:nth-child(3){transition-delay:.28s}
+.slide.visible .reveal:nth-child(4){transition-delay:.38s}
+.slide.visible .reveal:nth-child(5){transition-delay:.48s}
+.r2{transition-delay:.2s!important}.r3{transition-delay:.3s!important}.r4{transition-delay:.4s!important}.r5{transition-delay:.5s!important}.r6{transition-delay:.6s!important}
+
+/* ===========================================
+   SHARED COMPONENTS
+   =========================================== */
+.content{position:relative;z-index:2;width:100%;max-width:min(92vw,1120px);margin:0 auto}
+
+.badge{display:inline-flex;align-items:center;gap:.55em;font-family:var(--font-mono);font-size:var(--small-size);letter-spacing:.12em;text-transform:uppercase;background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(6px);border-radius:100px;padding:.5em 1.1em;color:var(--cream)}
+.badge .pulse{width:7px;height:7px;border-radius:50%;background:var(--amber);box-shadow:0 0 10px var(--amber);animation:pulse 1.6s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
+
+.eyebrow{font-family:var(--font-mono);font-size:var(--small-size);letter-spacing:.22em;text-transform:uppercase;color:var(--amber)}
+
+h1{font-weight:800;font-size:var(--title-size);line-height:.9;letter-spacing:-.03em;text-shadow:0 4px 40px rgba(0,0,0,.25)}
+h2{font-weight:700;font-size:var(--h2-size);line-height:1.0;letter-spacing:-.02em}
+.lead{font-size:clamp(1rem,2.2vw,1.55rem);font-weight:500;line-height:1.35;color:var(--cream)}
+.muted{color:var(--muted)}
+.amber{color:var(--amber)}.coral{color:var(--coral)}.rose{color:var(--rose)}
+
+/* Problem list — data-defect rows */
+.defects{list-style:none;display:flex;flex-direction:column;gap:clamp(.5rem,1.4vh,1rem);width:100%;max-width:760px}
+.defects li{display:flex;align-items:center;gap:clamp(.7rem,1.6vw,1.2rem);font-size:var(--body-size);padding-bottom:clamp(.5rem,1.3vh,.9rem);border-bottom:1px solid rgba(255,255,255,.1)}
+.defects .x{font-family:var(--font-mono);color:var(--rose);font-weight:600;flex-shrink:0}
+.defects .field{font-family:var(--font-mono);color:var(--amber);background:rgba(255,209,102,.1);padding:.15em .55em;border-radius:6px;font-size:.9em}
+
+/* Impact stat cards */
+.stat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(.6rem,1.6vw,1.2rem);width:100%}
+.stat{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:clamp(1rem,2.4vw,1.8rem);position:relative;overflow:hidden}
+.stat::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--accent,var(--coral))}
+.stat .n{font-family:var(--font-mono);font-size:var(--small-size);letter-spacing:.1em;color:var(--muted)}
+.stat h3{font-weight:700;font-size:clamp(1.05rem,2.5vw,1.6rem);line-height:1.1;margin:.35em 0 .3em}
+.stat p{font-size:var(--small-size);color:var(--muted);line-height:1.4}
+
+/* Solution pipeline */
+.pipe{display:flex;align-items:stretch;flex-wrap:wrap;gap:clamp(.4rem,1vw,.7rem);width:100%;justify-content:center}
+.node{flex:1 1 120px;min-width:110px;max-width:180px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:clamp(.7rem,1.6vw,1.1rem) clamp(.5rem,1.2vw,.9rem);text-align:center;display:flex;flex-direction:column;gap:.35em}
+.node.win{background:linear-gradient(160deg,rgba(255,209,102,.22),rgba(255,126,95,.22));border-color:var(--amber)}
+.node .ic{font-size:clamp(1.3rem,3vw,2rem);line-height:1}
+.node .t{font-weight:700;font-size:clamp(.85rem,1.6vw,1.05rem)}
+.node .d{font-family:var(--font-mono);font-size:clamp(.6rem,1vw,.72rem);color:var(--muted);line-height:1.35}
+.arrow{display:flex;align-items:center;color:var(--peach);font-size:clamp(1rem,2vw,1.4rem);font-weight:700}
+@media (max-width:760px){.arrow{display:none}.node{flex:1 1 45%}}
+
+/* How-it-works steps */
+.steps{display:flex;flex-direction:column;gap:clamp(.55rem,1.5vh,1.1rem);width:100%;max-width:840px}
+.step{display:flex;gap:clamp(.8rem,2vw,1.4rem);align-items:flex-start}
+.step .num{font-family:var(--font-mono);font-weight:600;font-size:clamp(1rem,2.2vw,1.5rem);color:var(--ink);background:var(--amber);width:clamp(1.9rem,4.5vw,2.6rem);height:clamp(1.9rem,4.5vw,2.6rem);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.step .body h3{font-weight:700;font-size:var(--h3-size);line-height:1.1}
+.step .body p{font-size:var(--small-size);color:var(--muted);line-height:1.4;margin-top:.15em}
+
+.kicker-row{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;margin-bottom:var(--content-gap)}
+
+.cta{display:inline-flex;align-items:center;gap:.6em;font-family:var(--font-mono);font-weight:600;letter-spacing:.04em;font-size:var(--body-size);background:var(--ink);color:var(--cream);border:1.5px solid rgba(255,255,255,.3);border-radius:100px;padding:.7em 1.5em}
+
+.foot{font-family:var(--font-mono);font-size:var(--small-size);color:var(--muted);letter-spacing:.06em}
+
+/* ===========================================
+   PROGRESS BAR + NAV DOTS
+   =========================================== */
+.progress-bar{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--amber),var(--coral),var(--rose));z-index:9999;transition:width .25s ease}
+.nav-dots{position:fixed;right:clamp(.8rem,2vw,1.6rem);top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:.7rem;z-index:9000}
+.nav-dots button{width:9px;height:9px;border-radius:50%;border:none;background:rgba(251,238,222,.3);cursor:pointer;padding:0;transition:all .3s ease}
+.nav-dots button.active{background:var(--amber);transform:scale(1.5)}
+.keyboard-hint{position:fixed;bottom:clamp(.6rem,2vh,1.2rem);left:50%;transform:translateX(-50%);font-family:var(--font-mono);font-size:.7rem;letter-spacing:.1em;color:rgba(251,238,222,.45);z-index:9000}
+
+/* ===========================================
+   INLINE EDITING (opt-in)
+   =========================================== */
+.edit-hotzone{position:fixed;top:0;left:0;width:80px;height:80px;z-index:10000;cursor:pointer}
+.edit-toggle{position:fixed;top:14px;left:14px;width:42px;height:42px;border-radius:50%;border:none;background:var(--ink);color:#fff;font-size:18px;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.4);opacity:0;pointer-events:none;transition:opacity .3s ease;z-index:10001}
+.edit-toggle.show,.edit-toggle.active{opacity:1;pointer-events:auto}
+.edit-toggle.active{background:var(--amber);color:var(--ink)}
+.edit-banner{position:fixed;top:14px;left:64px;background:var(--amber);color:var(--ink);font-family:var(--font-mono);font-size:.72rem;letter-spacing:.05em;padding:.5em 1em;border-radius:100px;opacity:0;pointer-events:none;transition:opacity .3s ease;z-index:10001}
+.edit-banner.active{opacity:1}
+body.edit-active [contenteditable]{outline:1.5px dashed rgba(255,209,102,.6);outline-offset:4px;border-radius:4px}
+body.edit-active [contenteditable]:focus{outline:1.5px solid var(--amber)}
+</style>
+</head>
+<body>
+<div class="progress-bar"></div>
+<nav class="nav-dots" aria-label="Slide navigation"></nav>
+
+<!-- Inline editing controls -->
+<div class="edit-hotzone"></div>
+<button class="edit-toggle" id="editToggle" title="Edit mode (E)">✏️</button>
+<div class="edit-banner" id="editBanner">Edit mode · click text · Ctrl+S to save</div>
+
+<!-- ===========================================
+     SLIDE 1 — TITLE
+     =========================================== -->
+<section class="slide bg-sunrise">
+    <div class="sun bg-sunrise-anim"></div>
+    <div class="horizon" style="bottom:clamp(7rem,22vh,13rem)"></div>
+    <div class="slide-content">
+        <div class="content">
+            <div class="reveal" style="margin-bottom:var(--content-gap)">
+                <span class="badge"><span class="pulse"></span><span contenteditable="false">AI Hackathon · Lead Quality</span></span>
+            </div>
+            <h1 class="reveal" contenteditable="false">Lead Gen<br><span class="amber">Assistant</span></h1>
+            <p class="lead reveal r3" contenteditable="false" style="max-width:28ch;margin-top:var(--content-gap)">Your pipeline, built by sunrise — AI finds, enriches, and emails every lead, right inside Lark Base.</p>
+            <p class="foot reveal r4" contenteditable="false" style="margin-top:var(--content-gap)">Team Lead Gen Assistant · 2026</p>
+        </div>
+    </div>
+</section>
+
+<!-- ===========================================
+     SLIDE 2 — THE HUMAN COST (emotional hook)
+     =========================================== -->
+<section class="slide bg-night">
+    <div class="slide-content">
+        <div class="content">
+            <p class="eyebrow reveal" contenteditable="false">The part nobody pitches</p>
+            <h2 class="reveal r2" contenteditable="false" style="margin:var(--content-gap) 0;max-width:18ch">Marketing isn't marketing.</h2>
+            <p class="lead reveal r3" contenteditable="false" style="max-width:30ch">The team is hunting for emails, googling companies, and writing cold outreach one lead at a time — the same hours vanish before a single email is sent.</p>
+            <p class="foot reveal r4" contenteditable="false" style="margin-top:var(--content-gap)">// campaigns wait while the list is built by hand.</p>
+        </div>
+    </div>
+</section>
+
+<!-- ===========================================
+     SLIDE 3 — THE PROBLEM (data defects)
+     =========================================== -->
+<section class="slide bg-night">
+    <div class="slide-content">
+        <div class="content">
+            <div class="kicker-row">
+                <span class="eyebrow reveal" contenteditable="false">The problem</span>
+            </div>
+            <h2 class="reveal r2" contenteditable="false" style="margin-bottom:var(--content-gap);max-width:24ch">Prospecting is death by a <span class="rose">thousand tabs.</span></h2>
+            <ul class="defects">
+                <li class="reveal r2"><span class="x">✕</span><span contenteditable="false">Hunting <span class="field">email</span> &amp; <span class="field">phone</span> across LinkedIn &amp; Lusha, lead by lead</span></li>
+                <li class="reveal r3"><span class="x">✕</span><span contenteditable="false">Researching each <span class="field">company</span> — size, industry, what they do</span></li>
+                <li class="reveal r4"><span class="x">✕</span><span contenteditable="false">Writing a <span class="field">tailored</span> cold email for every single contact</span></li>
+                <li class="reveal r5"><span class="x">✕</span><span contenteditable="false">Copy-pasting it all into a spreadsheet or CRM</span></li>
+            </ul>
+            <p class="foot reveal r6" contenteditable="false" style="margin-top:var(--content-gap)">// hours per list — before one email goes out</p>
+        </div>
+    </div>
+</section>
+
+<!-- ===========================================
+     SLIDE 4 — THE IMPACT (cost cards)
+     =========================================== -->
+<section class="slide bg-night">
+    <div class="slide-content">
+        <div class="content">
+            <h2 class="reveal" contenteditable="false" style="margin-bottom:var(--content-gap)">What messy data really costs</h2>
+            <div class="stat-grid">
+                <div class="stat reveal r2" style="--accent:var(--coral)">
+                    <span class="n">01 · TIME</span>
+                    <h3 contenteditable="false">Hours lost per event</h3>
+                    <p contenteditable="false">Manual cleaning &amp; validation eats whole afternoons after every activation.</p>
+                </div>
+                <div class="stat reveal r3" style="--accent:var(--amber)">
+                    <span class="n">02 · SPEED</span>
+                    <h3 contenteditable="false">Delayed lead routing</h3>
+                    <p contenteditable="false">Hot leads cool off while they wait in a cleanup queue instead of a rep's inbox.</p>
+                </div>
+                <div class="stat reveal r4" style="--accent:var(--rose)">
+                    <span class="n">03 · QUALITY</span>
+                    <h3 contenteditable="false">Poor CRM data</h3>
+                    <p contenteditable="false">Bad records pollute C360 — broken reporting, wrong owners, dead contacts.</p>
+                </div>
+                <div class="stat reveal r5" style="--accent:var(--peach)">
+                    <span class="n">04 · PEOPLE</span>
+                    <h3 contenteditable="false">Marketing on manual ops</h3>
+                    <p contenteditable="false">Marketers burn campaign time on list-building and copy-paste instead of strategy.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===========================================
+     SLIDE 5 — THE SOLUTION (pipeline)
+     =========================================== -->
+<section class="slide bg-night">
+    <div class="slide-content">
+        <div class="content">
+            <p class="eyebrow reveal" contenteditable="false">The solution</p>
+            <h2 class="reveal r2" contenteditable="false" style="margin:var(--content-gap) 0;max-width:22ch">One assistant: from a blank Base to <span class="amber">sent outreach.</span></h2>
+            <div class="pipe reveal r3">
+                <div class="node"><span class="ic">🗂️</span><span class="t" contenteditable="false">Build Base</span><span class="d" contenteditable="false">Target company list</span></div>
+                <div class="arrow">→</div>
+                <div class="node"><span class="ic">🔎</span><span class="t" contenteditable="false">Find contacts</span><span class="d" contenteditable="false">Lusha · LinkedIn</span></div>
+                <div class="arrow">→</div>
+                <div class="node"><span class="ic">✨</span><span class="t" contenteditable="false">Enrich</span><span class="d" contenteditable="false">Size · profile · industry</span></div>
+                <div class="arrow">→</div>
+                <div class="node win"><span class="ic">✉️</span><span class="t" contenteditable="false">AI outreach</span><span class="d" contenteditable="false">Tailored email each</span></div>
+            </div>
+            <p class="foot reveal r5" contenteditable="false" style="margin-top:var(--content-gap);text-align:center">// Lark Base + Claude — all in one place, no copy-paste</p>
+        </div>
+    </div>
+</section>
+
+<!-- ===========================================
+     SLIDE 6 — HOW IT WORKS (the magic moment)
+     =========================================== -->
+<section class="slide bg-night">
+    <div class="slide-content">
+        <div class="content">
+            <div class="kicker-row"><span class="badge reveal" contenteditable="false" style="border-color:var(--amber);color:var(--amber)">▶ LIVE DEMO · 4 steps</span></div>
+            <h2 class="reveal r2" contenteditable="false" style="margin-bottom:var(--content-gap)">Blank Base → sent emails, live</h2>
+            <div class="steps">
+                <div class="step reveal r2"><span class="num">1</span><div class="body"><h3 contenteditable="false">Build the Base</h3><p contenteditable="false">AI searches online and drops a list of target companies into Lark Base.</p></div></div>
+                <div class="step reveal r3"><span class="num">2</span><div class="body"><h3 contenteditable="false">Find the contacts</h3><p contenteditable="false">AI pulls email &amp; phone from Lusha / LinkedIn for each company.</p></div></div>
+                <div class="step reveal r4"><span class="num">3</span><div class="body"><h3 contenteditable="false">Enrich the profile</h3><p contenteditable="false">Adds company size, industry, and a one-line business description.</p></div></div>
+                <div class="step reveal r5"><span class="num">4</span><div class="body"><h3 contenteditable="false">Blast tailored outreach</h3><p contenteditable="false">Lark Base + AI sends a cold email personalized to each company.</p></div></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===========================================
+     SLIDE 7 — CLOSE
+     =========================================== -->
+<section class="slide bg-sunrise">
+    <div class="sun bg-sunrise-anim"></div>
+    <div class="horizon" style="bottom:clamp(6rem,20vh,12rem)"></div>
+    <div class="slide-content">
+        <div class="content" style="text-align:center">
+            <p class="eyebrow reveal" contenteditable="false" style="color:var(--cream)">Lead Gen Assistant</p>
+            <h2 class="reveal r2" contenteditable="false" style="margin:var(--content-gap) auto;max-width:18ch;font-size:var(--title-size);font-weight:800">Give marketing their time back.</h2>
+            <p class="lead reveal r3" contenteditable="false" style="max-width:30ch;margin:0 auto var(--content-gap)">Lists built, contacts found, outreach sent — so the team can get back to strategy and creative.</p>
+            <div class="reveal r4"><span class="cta" contenteditable="false">Let them market ☀️</span></div>
+        </div>
+    </div>
+</section>
+
+<div class="keyboard-hint decorative">← → or scroll · press E to edit</div>
+
+<script>
+/* ===========================================
+   SLIDE PRESENTATION CONTROLLER
+   Keyboard · wheel · touch · progress · nav dots · scroll-reveal
+   =========================================== */
+class SlidePresentation{
+    constructor(){
+        this.slides=[...document.querySelectorAll('.slide')];
+        this.current=0;
+        this.progress=document.querySelector('.progress-bar');
+        this.navContainer=document.querySelector('.nav-dots');
+        this.buildNavDots();
+        this.observe();
+        this.keys();
+        this.wheel();
+        this.touch();
+        window.addEventListener('scroll',()=>this.onScroll(),{passive:true});
+        this.onScroll();
+    }
+    buildNavDots(){
+        this.navContainer.innerHTML='';                 // clear first (avoids dup on re-open)
+        this.slides.forEach((_,i)=>{
+            const b=document.createElement('button');
+            b.setAttribute('aria-label','Go to slide '+(i+1));
+            b.addEventListener('click',()=>this.go(i));
+            this.navContainer.appendChild(b);
+        });
+        this.dots=[...this.navContainer.children];
+    }
+    observe(){
+        const io=new IntersectionObserver((entries)=>{
+            entries.forEach(e=>{
+                if(e.isIntersecting){
+                    e.target.classList.add('visible');
+                    this.current=this.slides.indexOf(e.target);
+                    this.syncDots();
+                }
+            });
+        },{threshold:.5});
+        this.slides.forEach(s=>io.observe(s));
+    }
+    syncDots(){this.dots.forEach((d,i)=>d.classList.toggle('active',i===this.current))}
+    onScroll(){
+        const max=document.documentElement.scrollHeight-window.innerHeight;
+        this.progress.style.width=(max>0?(window.scrollY/max)*100:0)+'%';
+    }
+    go(i){i=Math.max(0,Math.min(this.slides.length-1,i));this.slides[i].scrollIntoView({behavior:'smooth'})}
+    keys(){
+        document.addEventListener('keydown',(e)=>{
+            if(e.target.getAttribute('contenteditable')==='true')return; // don't hijack typing
+            if(['ArrowDown','ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();this.go(this.current+1)}
+            if(['ArrowUp','ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();this.go(this.current-1)}
+            if(e.key==='Home'){e.preventDefault();this.go(0)}
+            if(e.key==='End'){e.preventDefault();this.go(this.slides.length-1)}
+        });
+    }
+    wheel(){
+        let lock=false;
+        window.addEventListener('wheel',(e)=>{
+            if(lock||Math.abs(e.deltaY)<25)return;
+            lock=true;this.go(this.current+(e.deltaY>0?1:-1));
+            setTimeout(()=>lock=false,700);
+        },{passive:true});
+    }
+    touch(){
+        let y0=null;
+        window.addEventListener('touchstart',e=>y0=e.touches[0].clientY,{passive:true});
+        window.addEventListener('touchend',e=>{
+            if(y0===null)return;
+            const dy=y0-e.changedTouches[0].clientY;
+            if(Math.abs(dy)>50)this.go(this.current+(dy>0?1:-1));
+            y0=null;
+        },{passive:true});
+    }
+}
+
+/* ===========================================
+   INLINE EDITOR — contenteditable + localStorage
+   =========================================== */
+class Editor{
+    constructor(){
+        this.isActive=false;
+        this.KEY='leadgen-assistant-edits';
+        this.editables=[...document.querySelectorAll('[contenteditable]')];
+        this.toggle=document.getElementById('editToggle');
+        this.banner=document.getElementById('editBanner');
+        this.restore();
+        this.editables.forEach((el,i)=>{
+            el.dataset.eid='e'+i;
+            el.addEventListener('input',()=>this.save());
+        });
+    }
+    toggleEditMode(){
+        this.isActive=!this.isActive;
+        document.body.classList.toggle('edit-active',this.isActive);
+        this.toggle.classList.toggle('active',this.isActive);
+        this.banner.classList.toggle('active',this.isActive);
+        this.editables.forEach(el=>el.setAttribute('contenteditable',this.isActive?'true':'false'));
+    }
+    save(){
+        const data={};
+        this.editables.forEach(el=>data[el.dataset.eid]=el.innerHTML);
+        localStorage.setItem(this.KEY,JSON.stringify(data));
+    }
+    restore(){
+        const raw=localStorage.getItem(this.KEY);if(!raw)return;
+        try{const data=JSON.parse(raw);
+            document.querySelectorAll('[contenteditable]').forEach((el,i)=>{
+                const id='e'+i;if(data[id]!==undefined)el.innerHTML=data[id];
+            });
+        }catch(_){}
+    }
+    exportFile(){
+        // Strip live edit state so the saved file opens clean
+        const eds=[...document.querySelectorAll('[contenteditable]')];
+        eds.forEach(el=>el.removeAttribute('contenteditable'));
+        document.body.classList.remove('edit-active');
+        this.toggle.classList.remove('active','show');
+        this.banner.classList.remove('active','show');
+
+        const html='<!DOCTYPE html>\n'+document.documentElement.outerHTML;
+
+        // Restore so the user can keep editing
+        document.body.classList.add('edit-active');
+        eds.forEach(el=>el.setAttribute('contenteditable','true'));
+        this.toggle.classList.add('active');
+        this.banner.classList.add('active');
+
+        const blob=new Blob([html],{type:'text/html'});
+        const a=document.createElement('a');
+        a.href=URL.createObjectURL(blob);a.download='lead-gen-assistant.html';a.click();
+        URL.revokeObjectURL(a.href);
+    }
+}
+
+/* ---- boot ---- */
+new SlidePresentation();
+const editor=new Editor();
+
+/* Edit toggle button */
+document.getElementById('editToggle').addEventListener('click',()=>editor.toggleEditMode());
+
+/* Hotzone hover with 400ms grace period */
+const hotzone=document.querySelector('.edit-hotzone');
+const editToggle=document.getElementById('editToggle');
+let hideTimeout=null;
+hotzone.addEventListener('mouseenter',()=>{clearTimeout(hideTimeout);editToggle.classList.add('show')});
+hotzone.addEventListener('mouseleave',()=>{hideTimeout=setTimeout(()=>{if(!editor.isActive)editToggle.classList.remove('show')},400)});
+editToggle.addEventListener('mouseenter',()=>clearTimeout(hideTimeout));
+editToggle.addEventListener('mouseleave',()=>{hideTimeout=setTimeout(()=>{if(!editor.isActive)editToggle.classList.remove('show')},400)});
+hotzone.addEventListener('click',()=>editor.toggleEditMode());
+
+/* Keyboard: E to toggle edit, Ctrl/Cmd+S to export */
+document.addEventListener('keydown',(e)=>{
+    if((e.key==='e'||e.key==='E')&&e.target.getAttribute('contenteditable')!=='true'){editor.toggleEditMode()}
+    if((e.ctrlKey||e.metaKey)&&e.key==='s'){e.preventDefault();editor.exportFile()}
+});
+</script>
+</body>
+</html>
